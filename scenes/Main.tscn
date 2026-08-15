@@ -1,0 +1,147 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/Board.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/Controls.gd" id="3"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 100.0
+
+[node name="InfoLabel" type="Label" parent="HUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "Hole 1/9   Par 4   Strokes 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 26
+
+[node name="BoardArea" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 100.0
+offset_bottom = -260.0
+script = ExtResource("2")
+
+[node name="ControlsPanel" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -260.0
+script = ExtResource("3")
+
+[node name="VBox" type="VBoxContainer" parent="ControlsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 6
+
+[node name="ClubRow" type="HBoxContainer" parent="ControlsPanel/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="DriverButton" type="Button" parent="ControlsPanel/VBox/ClubRow"]
+layout_mode = 2
+text = "Driver"
+
+[node name="IronButton" type="Button" parent="ControlsPanel/VBox/ClubRow"]
+layout_mode = 2
+text = "Iron"
+
+[node name="WedgeButton" type="Button" parent="ControlsPanel/VBox/ClubRow"]
+layout_mode = 2
+text = "Wedge"
+
+[node name="PutterButton" type="Button" parent="ControlsPanel/VBox/ClubRow"]
+layout_mode = 2
+text = "Putter"
+
+[node name="RollButton" type="Button" parent="ControlsPanel/VBox"]
+layout_mode = 2
+text = "Roll"
+
+[node name="NudgeRow" type="HBoxContainer" parent="ControlsPanel/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="Nudge1Button" type="Button" parent="ControlsPanel/VBox/NudgeRow"]
+layout_mode = 2
+text = "Nudge 1"
+visible = false
+
+[node name="Nudge2Button" type="Button" parent="ControlsPanel/VBox/NudgeRow"]
+layout_mode = 2
+text = "Nudge 2"
+visible = false
+
+[node name="DistanceRow" type="HBoxContainer" parent="ControlsPanel/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="MinusButton" type="Button" parent="ControlsPanel/VBox/DistanceRow"]
+layout_mode = 2
+text = "-"
+
+[node name="DistanceLabel" type="Label" parent="ControlsPanel/VBox/DistanceRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(60, 0)
+text = "-"
+horizontal_alignment = 1
+
+[node name="PlusButton" type="Button" parent="ControlsPanel/VBox/DistanceRow"]
+layout_mode = 2
+text = "+"
+
+[node name="ShootButton" type="Button" parent="ControlsPanel/VBox"]
+layout_mode = 2
+text = "Shoot"
+
+[node name="MessagePanel" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+
+[node name="Dim" type="ColorRect" parent="MessagePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="MessagePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBox" type="VBoxContainer" parent="MessagePanel/CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="MessageLabel" type="Label" parent="MessagePanel/CenterContainer/VBox"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 30
+
+[node name="ContinueButton" type="Button" parent="MessagePanel/CenterContainer/VBox"]
+layout_mode = 2
+text = "Next Hole"
