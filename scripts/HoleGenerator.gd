@@ -58,9 +58,13 @@ static func generate() -> Dictionary:
 
 	grid[tee.y][tee.x] = Terrain.Type.TEE
 
-	_scatter(grid, cols, rows, Terrain.Type.WATER, 2)
-	_scatter(grid, cols, rows, Terrain.Type.BUNKER, 3)
-	_scatter(grid, cols, rows, Terrain.Type.WOODS, 4)
+	# Keep hazards at least one tile clear of the green (which itself covers
+	# a 1-tile radius around the hole), so the pin always has a real buffer
+	# and never has water/bunker/woods sitting flush against the green.
+	const HAZARD_SAFE_RADIUS := 3
+	_scatter(grid, cols, rows, Terrain.Type.WATER, 2, hole, HAZARD_SAFE_RADIUS)
+	_scatter(grid, cols, rows, Terrain.Type.BUNKER, 3, hole, HAZARD_SAFE_RADIUS)
+	_scatter(grid, cols, rows, Terrain.Type.WOODS, 4, hole, HAZARD_SAFE_RADIUS)
 
 	var par := clampi(int(ceil(float(path.size()) / 7.0)) + 2, 3, 5)
 
@@ -73,17 +77,20 @@ static func generate() -> Dictionary:
 		"par": par,
 	}
 
-static func _scatter(grid: Array, cols: int, rows: int, type: int, cluster_count: int) -> void:
+static func _scatter(grid: Array, cols: int, rows: int, type: int, cluster_count: int, hole: Vector2i, safe_radius: int) -> void:
 	for i in cluster_count:
 		var seed_x := randi_range(0, cols - 1)
 		var seed_y := randi_range(0, rows - 1)
 		if grid[seed_y][seed_x] != Terrain.Type.ROUGH:
 			continue
+		if maxi(absi(seed_x - hole.x), absi(seed_y - hole.y)) < safe_radius:
+			continue
 		var blob_size := randi_range(2, 4)
 		var cx := seed_x
 		var cy := seed_y
 		for b in blob_size:
-			if cx >= 0 and cx < cols and cy >= 0 and cy < rows and grid[cy][cx] == Terrain.Type.ROUGH:
+			var near_hole: bool = maxi(absi(cx - hole.x), absi(cy - hole.y)) < safe_radius
+			if cx >= 0 and cx < cols and cy >= 0 and cy < rows and grid[cy][cx] == Terrain.Type.ROUGH and not near_hole:
 				grid[cy][cx] = type
 			cx = clampi(cx + randi_range(-1, 1), 0, cols - 1)
 			cy = clampi(cy + randi_range(-1, 1), 0, rows - 1)

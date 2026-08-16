@@ -75,8 +75,10 @@ Per hole:
 1. Carve a **guaranteed connected path** (fairway + green) from tee to
    hole first. This guarantees every generated hole is beatable via a
    "safe" route, even if hazards otherwise surround it.
-2. Scatter hazards (water, rough, bunker, woods) around/off that
-   guaranteed path.
+2. Scatter hazards (water, bunker, woods) around/off that guaranteed
+   path. Hazards are kept at least 1 tile clear of the green (which
+   itself is a 1-tile radius around the hole), so the pin always has a
+   real buffer and never has a hazard sitting flush against the green.
 3. Derive **par** from the guaranteed path's length divided by an
    expected average distance-per-shot, plus a small buffer.
 

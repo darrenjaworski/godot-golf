@@ -92,7 +92,9 @@ text = "Putt 2"
 [node name="MinusButton" type="Button" parent="ControlsBar/VBox/ActionRow"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.6
 size_flags_vertical = 3
+theme_override_font_sizes/font_size = 34
 text = "-"
 
 [node name="DistanceLabel" type="Label" parent="ControlsBar/VBox/ActionRow"]
@@ -106,7 +108,9 @@ vertical_alignment = 1
 [node name="PlusButton" type="Button" parent="ControlsBar/VBox/ActionRow"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.6
 size_flags_vertical = 3
+theme_override_font_sizes/font_size = 34
 text = "+"
 
 [node name="ShootButton" type="Button" parent="ControlsBar/VBox/ActionRow"]
