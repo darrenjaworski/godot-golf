@@ -20,8 +20,24 @@ static func generate() -> Dictionary:
 			row.append(Terrain.Type.ROUGH)
 		grid.append(row)
 
-	var tee := Vector2i(randi_range(1, cols - 2), rows - 1)
-	var hole := Vector2i(randi_range(1, cols - 2), 0)
+	# The board is only 4-6 columns wide, so picking tee.x and hole.x fully
+	# independently often lands them in (or near) the same column by sheer
+	# chance. Force them onto opposite halves of the width instead, so
+	# there's always a real horizontal offset and the fairway actually
+	# doglegs instead of running straight.
+	var min_x := 1
+	var max_x := cols - 2
+	@warning_ignore("integer_division")
+	var left_max: int = min_x + (max_x - min_x) / 2
+	var right_min: int = left_max + 1
+	var tee_x := randi_range(min_x, max_x)
+	var hole_x: int = randi_range(right_min, max_x) if tee_x <= left_max else randi_range(min_x, left_max)
+
+	var tee := Vector2i(tee_x, rows - 1)
+	# Keep the hole one row off the top edge so there's an actual tile up
+	# there for the green buffer to occupy, instead of the hole sitting
+	# flush against the grid boundary with nothing above it.
+	var hole := Vector2i(hole_x, 1)
 
 	# Carve a winding path from tee to hole, always moving toward row 0, so a
 	# beatable route is guaranteed before any hazards are placed.

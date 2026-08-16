@@ -86,11 +86,15 @@ func _on_roll() -> void:
 	var rolled_max: int = max(1, min(roll, board.aim_line.size()))
 	can_aim = false
 	controls.set_action_enabled(false)
+	# Only show the roll breakdown when it wasn't floored/capped -- once the
+	# distance to the target (or the roll-can't-go-below-1 rule) clips it,
+	# showing "5 + 2" would imply more distance than is actually usable.
 	var breakdown := ""
-	if bonus > 0:
-		breakdown = "%d + %d" % [base_roll, bonus]
-	elif bonus < 0:
-		breakdown = "%d - %d" % [base_roll, -bonus]
+	if roll == rolled_max:
+		if bonus > 0:
+			breakdown = "%d + %d" % [base_roll, bonus]
+		elif bonus < 0:
+			breakdown = "%d - %d" % [base_roll, -bonus]
 	controls.set_distance_range(rolled_max, breakdown)
 	board.set_highlight_count(rolled_max)
 
